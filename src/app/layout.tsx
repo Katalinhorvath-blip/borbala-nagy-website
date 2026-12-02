@@ -12,8 +12,8 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL('https://borbalanagy.com'), // Update with your actual domain
   title: {
-    default: "Borbála Nagy - Award-Winning Filmmaker & Director",
-    template: "%s | Borbála Nagy - Filmmaker"
+    default: "Borbála Nagy - Film Director, Scriptwriter",
+    template: "%s | Borbála Nagy"
   },
   description: "Borbála Nagy is an acclaimed filmmaker and director creating powerful stories through the female gaze. Winner of German Short Film Award, Hungarian Film Critics Prize, and Cannes Producers Network Award.",
   keywords: [
@@ -45,22 +45,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://borbalanagy.com',
-    siteName: 'Borbála Nagy - Filmmaker',
-    title: 'Borbála Nagy - Award-Winning Filmmaker & Director',
+    siteName: 'Borbála Nagy - Film Director, Scriptwriter',
+    title: 'Borbála Nagy - Film Director, Scriptwriter',
     description: 'Acclaimed filmmaker creating powerful stories through the female gaze. Winner of German Short Film Award and Hungarian Film Critics Prize.',
     images: [
       {
         url: '/images/about/ABOUT IMAGE.jpg',
         width: 1200,
         height: 630,
-        alt: 'Borbála Nagy - Award-Winning Filmmaker and Director',
+        alt: 'Borbála Nagy - Film Director, Scriptwriter',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Borbála Nagy - Award-Winning Filmmaker & Director',
+    title: 'Borbála Nagy - Film Director, Scriptwriter',
     description: 'Acclaimed filmmaker creating powerful stories through the female gaze. Winner of multiple international awards.',
     images: ['/images/about/ABOUT IMAGE.jpg'],
     creator: '@bori_nagy', // Update with actual Twitter handle
