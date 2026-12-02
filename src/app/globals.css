@@ -2367,3 +2367,384 @@ button:focus {
 body.modal-open .header {
   display: none !important;
 }
+
+/* ==========================================================================
+   Homepage – full-screen cinematic video
+   Scoped to .home-cinema and .header--overlay so other pages are unaffected.
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No scrolling / no beige on the homepage */
+body:has(.home-cinema)::before,
+body:has(.home-cinema)::after {
+  display: none;
+}
+
+html:has(.home-cinema),
+body:has(.home-cinema) {
+  overflow: hidden;
+  background: #000;
+  overscroll-behavior: none;
+}
+
+.home-cinema {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;   /* fallback */
+  height: 100dvh;  /* follows mobile browser UI */
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+/* --- Video layer --- */
+.home-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-video-poster,
+.home-video-poster img,
+.home-video-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  margin: 0;
+  border: 0;
+}
+
+.home-video-poster img,
+.home-video-media {
+  object-fit: cover;
+  object-position: 50% 50%; /* overridden inline from homeVideo.ts */
+}
+
+.home-video-media {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.home-video-media.is-visible {
+  opacity: 1;
+}
+
+/* Hide native controls on iOS/WebKit just in case */
+.home-video-media::-webkit-media-controls,
+.home-video-media::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.home-video-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 24%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 18%);
+}
+
+/* --- Pause / play control --- */
+.home-video-toggle {
+  position: absolute;
+  z-index: 10;
+  right: clamp(16px, 3.5vw, 48px);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.home-video-toggle:hover,
+.home-video-toggle:focus-visible {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.home-video-toggle:focus {
+  outline: none;
+}
+
+.home-video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* --- Footer --- */
+.home-cinema-footer {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  background: none;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  /* keep the control clear of the centred copyright line */
+  .home-video-toggle {
+    bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+}
+
+/* --- Pill header: shared by all pages; .header--overlay = homepage over video --- */
+.header.header--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: auto;
+  background: transparent;
+}
+
+/* Same logo + menu position on every page */
+.header.header--pills {
+  height: auto;
+}
+
+.header--pills .header-content {
+  box-sizing: border-box;
+  max-width: none;
+  padding:
+    max(clamp(20px, 3vw, 40px), env(safe-area-inset-top))
+    clamp(20px, 3.5vw, 48px)
+    0;
+  align-items: center;
+}
+
+.header--pills .header-logo-svg {
+  max-width: none;
+  width: clamp(190px, 27vw, 440px);
+  height: auto;
+}
+
+.header--overlay .header-logo-svg {
+  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.25));
+}
+
+
+.header--pills .header-logo:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.header--pills .header-nav {
+  gap: 8px;
+}
+
+.header--pills .header-nav-link,
+.header--pills .header-nav-link.active {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 20px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: none;
+  overflow: visible;
+}
+
+.header--pills .header-nav-link::before {
+  display: none;
+}
+
+.header--pills .header-nav-link:hover {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.08em;
+  transform: none;
+  text-shadow: none;
+}
+
+.header--pills .header-nav-link:focus-visible,
+.header--pills .mobile-menu-link:focus-visible,
+.header--pills .mobile-menu-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.header--pills .mobile-menu-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Hamburger as a matching pill */
+.header--pills .mobile-menu-button {
+  width: 44px;
+  height: 44px;
+  gap: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.header--pills .mobile-menu-line {
+  width: 18px;
+  background: #fff;
+}
+
+.header--pills .mobile-menu-button.open .mobile-menu-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.header--pills .mobile-menu-button.open .mobile-menu-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Full-screen dark menu */
+.header--pills .mobile-menu {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  padding: 120px 24px 40px;
+  background: rgba(8, 8, 8, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.header--pills .mobile-menu.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.header--pills .mobile-menu-nav {
+  align-items: center;
+  gap: 14px;
+}
+
+.header--pills .mobile-menu-link,
+.header--pills .mobile-menu-link.active {
+  padding: 14px 30px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  overflow: visible;
+}
+
+.header--pills .mobile-menu-link::before {
+  display: none;
+}
+
+.header--pills .mobile-menu-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  transform: none;
+  text-shadow: none;
+}
+
+.header--pills .header-nav-link.active {
+  /* placeholder: accent colour for the current page, to be chosen */
+}
+
+/* Inner pages: text-only menu in #333333, red accent on hover / press / current page */
+.header--pills:not(.header--overlay) .header-nav-link,
+.header--pills:not(.header--overlay) .mobile-menu-button {
+  background: transparent;
+  color: #333333;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header--pills:not(.header--overlay) .header-nav-link:hover,
+.header--pills:not(.header--overlay) .header-nav-link:active,
+.header--pills:not(.header--overlay) .header-nav-link.active {
+  background: transparent;
+  color: #EF484E;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header--pills:not(.header--overlay) .mobile-menu-line {
+  background: #333333;
+}
+
+/* Close icon sits on the dark full-screen menu, so keep it white there */
+.header--pills:not(.header--overlay) .mobile-menu-button.open .mobile-menu-line {
+  background: #fff;
+}
+
+.header--pills:not(.header--overlay) .mobile-menu-link:hover,
+.header--pills:not(.header--overlay) .mobile-menu-link:active,
+.header--pills:not(.header--overlay) .mobile-menu-link.active {
+  color: #EF484E;
+}
+
+.header--pills:not(.header--overlay) .header-logo:focus-visible,
+.header--pills:not(.header--overlay) .header-nav-link:focus-visible,
+.header--pills:not(.header--overlay) .mobile-menu-button:focus-visible {
+  outline-color: #EF484E;
+}
+
+/* Logo + five pills need ~960px; below that switch to the compact menu */
+@media (max-width: 959px) {
+  .header--pills .desktop-nav {
+    display: none !important;
+  }
+  .header--pills .mobile-menu-button {
+    display: flex !important;
+  }
+  .header--pills .mobile-menu {
+    display: block !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-video-media,
+  .header--pills .mobile-menu,
+  .header--pills .mobile-menu-line {
+    transition: none;
+  }
+}

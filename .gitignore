@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# master video files (only the compressed mp4 is served)
+public/video/*.mov
