@@ -52,33 +52,29 @@ export default function About() {
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
-                  Born into a family of dancers in Hungary, she studied Literature, Linguistics, and Movie Sciences in Budapest and Utrecht. After graduating, she began her career as a cultural journalist. Upon moving to Germany, she first worked as a film festival organizer before successfully applying to the German Film and Television Academy Berlin (DFFB).
+                  Born into a family of dancers in Hungary, she studied Literature, Linguistics, and Movie Sciences in Budapest and Utrecht. She began her career as a journalist. Upon moving to Germany, she studied directing at the German Film and Television Academy Berlin (DFFB).
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
-                  Since then, her films have been invited to festivals worldwide. Her latest short, the political satire{' '}
-                  <button 
+                  After having won the German Short Film Award in Gold for her political satire{' '}
+                  <button
                     onClick={() => openModal('land-of-glory')}
                     className="film-link-button"
                   >
                     Land of Glory
                   </button>
-                  , won both the German Short Film Award and the Hungarian Film Critics&apos; Prize, and was then broadcasted on HBO and MDR.
-                </span>
-                <br/><br/>
-                <span className="bio-text-span">
-                  Member of the German Film Academy and the EWA - European Women&apos;s Audiovisual Network, alumna of Cannes Cinéfondation Residence and Berlinale Talents, curator for various international film festivals.
-                </span>
-                <br/><br/>
-                <span className="bio-text-span">
-                  She has recently completed her first feature{' '}
-                  <button 
+                  , she released her first feature film,{' '}
+                  <button
                     onClick={() => openModal('mambo-maternica')}
                     className="film-link-button"
                   >
                     Mambo Maternica
                   </button>
-                  —a co-production between Hungary, France, and Germany. Her debut offers a subtle yet sharp exploration of women&apos;s maternal choices in societies with traditional gender roles.
+                  , a Hungarian-German-French co-production. Following a successful international festival run, during which the film received two awards at Italy&apos;s KinEst Fest, it was distributed by Budapest Film.
+                </span>
+                <br/><br/>
+                <span className="bio-text-span">
+                  Borbála Nagy is a member of the German Film Academy, alumna of the Cannes Cinéfondation Résidence &amp; Berlinale Talents, and part of the EWA – European Women&apos;s Audiovisual Network. She serves as a curator and jury member for various international film festivals and is the founder of Hungarian Rainbow – Queer Films from Hungary.
                 </span>
               </div>
             </div>

@@ -12,23 +12,19 @@ export default function Vision() {
             <div className="text-container">
               <div className="bio-text">
                 <span className="vision-quote">
-                  &ldquo;I believe that stories told through the female gaze create space for more honest portrayals of human experience, fostering empathy and a deeper understanding of our world.&rdquo;
+                  &ldquo;I believe that stories told through the female gaze create space for more honest portrayals of human experience, fostering a deeper understanding of our world.&rdquo;
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
-                  In her work, Borbála Nagy examines the social structures that influence our lives, questioning power and inequality. She aims to provoke dialogue and to reshape collective narratives. For her, cinema is more than storytelling&ndash;it&apos;s a catalyst for reflection and change.
+                  In her work, Borbála Nagy examines the social structures that influence our lives, addressing systems of power and inequality. She aims to provoke dialogue and to reshape collective narratives.
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
-                  Questions of loneliness, identity, and self-ownership frequently emerge in her movies, alongside themes of gender, migration, the impact of oppression, and the possibilities of resistance.
+                  For her, cinema is more than storytelling &ndash; it&apos;s a catalyst for reflection and change. Questions of loneliness, identity, and self-ownership frequently emerge in her movies, alongside themes of gender, migration, the impact of oppression, and the possibilities of resistance.
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
-                  Fascinated by human nature, she explores how true character emerges when faced with a moral dilemma. These pivotal moments of self-confrontation, seen against the societal mirror, reveal the essence of the individual.
-                </span>
-                <br/><br/>
-                <span className="bio-text-span">
-                  Despite the weight of her subjects, she finds humor in everyday absurdities, looking at life through a lens of irony.
+                  Her cinematic style is characterised by a calm visual language and precise compositions. Despite the weight of her subjects, she finds humor in everyday absurdities, looking at life through a lens of irony.
                 </span>
               </div>
             </div>
