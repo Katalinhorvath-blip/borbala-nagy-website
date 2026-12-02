@@ -2299,6 +2299,10 @@ button:focus {
 }
 
 /* Film Link Button Styles */
+.nowrap {
+  white-space: nowrap;
+}
+
 .film-link-button {
   /* Reset button styles */
   background: none;

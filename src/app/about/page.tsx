@@ -57,19 +57,25 @@ export default function About() {
                 <br/><br/>
                 <span className="bio-text-span">
                   After having won the German Short Film Award in Gold for her political satire{' '}
-                  <button
-                    onClick={() => openModal('land-of-glory')}
-                    className="film-link-button"
-                  >
-                    Land of Glory
-                  </button>
-                  , she released her first feature film,{' '}
-                  <button
-                    onClick={() => openModal('mambo-maternica')}
-                    className="film-link-button"
-                  >
-                    Mambo Maternica
-                  </button>, a Hungarian-German-French co-production. Following a successful international festival run, during which the film received two awards at Italy&apos;s KinEst Fest, it was distributed by Budapest Film.
+                  {/* Keep the comma on the same line as the link on small screens */}
+                  <span className="nowrap">
+                    <button
+                      onClick={() => openModal('land-of-glory')}
+                      className="film-link-button"
+                    >
+                      Land of Glory
+                    </button>,
+                  </span>{' '}
+                  she released her first feature film,{' '}
+                  <span className="nowrap">
+                    <button
+                      onClick={() => openModal('mambo-maternica')}
+                      className="film-link-button"
+                    >
+                      Mambo Maternica
+                    </button>,
+                  </span>{' '}
+                  a Hungarian-German-French co-production. Following a successful international festival run, during which the film received two awards at Italy&apos;s KinEst Fest, it was distributed by Budapest Film.
                 </span>
                 <br/><br/>
                 <span className="bio-text-span">
