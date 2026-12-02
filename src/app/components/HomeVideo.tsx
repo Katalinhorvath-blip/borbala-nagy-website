@@ -28,6 +28,7 @@ export default function HomeVideo({ config }: Props) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasFrame, setHasFrame] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false)
 
   // Track orientation + reduced-motion preference
   useEffect(() => {
@@ -74,8 +75,9 @@ export default function HomeVideo({ config }: Props) {
       const attempt = video.play()
       if (attempt) {
         attempt.catch(() => {
-          // Autoplay blocked (e.g. low-power mode): keep the poster visible
+          // Autoplay blocked (e.g. low-power mode): show the poster instead
           setIsPlaying(false)
+          setAutoplayBlocked(true)
         })
       }
     } else {
@@ -88,20 +90,23 @@ export default function HomeVideo({ config }: Props) {
   }, [isPlaying])
 
   const posterPortrait = config.portrait?.poster
+  const showPoster = orientation !== null && (failed || ((!shouldPlay || autoplayBlocked) && !hasFrame))
 
   return (
     <div className="home-video">
-      {/* Poster: visible until the first video frame is painted */}
-      <picture className="home-video-poster">
-        {posterPortrait && <source media="(orientation: portrait)" srcSet={posterPortrait} />}
-        <img
-          src={config.landscape.poster}
-          alt=""
-          style={{ objectPosition: focalPoint }}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </picture>
+      {/* While the video loads the screen stays plain black. The poster is
+          only used when the video won't play (reduced motion, or an error). */}
+      {showPoster && (
+        <picture className="home-video-poster">
+          {posterPortrait && <source media="(orientation: portrait)" srcSet={posterPortrait} />}
+          <img
+            src={config.landscape.poster}
+            alt=""
+            style={{ objectPosition: focalPoint }}
+            decoding="async"
+          />
+        </picture>
+      )}
 
       {renderVideo && (
         <video
@@ -109,7 +114,6 @@ export default function HomeVideo({ config }: Props) {
           ref={videoRef}
           className={`home-video-media ${hasFrame ? 'is-visible' : ''}`}
           style={{ objectPosition: focalPoint }}
-          poster={active.poster}
           autoPlay={shouldPlay}
           muted
           loop
@@ -120,6 +124,7 @@ export default function HomeVideo({ config }: Props) {
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => {
+            setAutoplayBlocked(false)
             setHasFrame(true)
             setIsPlaying(true)
           }}
