@@ -41,7 +41,7 @@ export const homeVideo: HomeVideoConfig = {
   landscape: {
     src: '/video/home-landscape.mp4',
     type: 'video/mp4',
-    poster: '/video/home-poster.jpg',
+    poster: '/video/home-poster-first-frame.jpg',
     focalPoint: '50% 50%',
   },
   // Example, once a 9:16 cut is available:
