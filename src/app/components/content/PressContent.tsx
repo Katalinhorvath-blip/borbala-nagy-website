@@ -9,7 +9,8 @@ type PressGroup = { label: string; links: PressLink[] }
 
 /**
  * Selected press, by language. Newest first: add new links at the top of
- * "Latest". An outlet may appear in both groups (e.g. Telex then and now).
+ * "Latest", except that W by Roadster stays first in the Hungarian list.
+ * An outlet may appear in both groups (e.g. Telex then and now).
  */
 const PRESS: { title: string; groups: PressGroup[] }[] = [
   {
@@ -19,6 +20,8 @@ const PRESS: { title: string; groups: PressGroup[] }[] = [
         label: 'Latest',
         links: [
           { name: 'W by Roadster', url: 'https://w.roadster.hu/culture/nagy-borbala-interju-tedxlibertybridgewomen' },
+          { name: 'Népszava', url: 'https://nepszava.hu/3314589_nagy-borbala-berlin-filmrendezo-interju' },
+          { name: 'WMN', url: 'https://wmn.hu/kult/66733-nagy-borbala-rendezo-mambo-maternica-interju' },
           { name: 'Magyar Narancs', url: 'https://magyarnarancs.hu/mikrofilm/nagy-borbala-rendezo-mindenhonnan-az-folyik-hogy-szulj-gyereket-278584' },
           { name: 'Telex', url: 'https://telex.hu/karakter/kultura/2026/03/01/nagy-borbala-interju-mambo-maternica-nok-gyerekvallalas-nfi' },
           { name: 'ELLE', url: 'https://elle.hu/kultura/mambo-maternica-nagy-borbala-interju' },
