@@ -5,11 +5,13 @@ const staticFilmsData = [
   {
     id: "nothing-to-see-here",
     title: "NOTHING TO SEE HERE",
-    type: "Fiction in development",
+    type: "Fiction feature in development",
       synopsis: "When a Hitler meme roasting the school's clueless management goes viral, a newly appointed principal finds herself at a crossroads: obey the orders from above and punish the student responsible, or follow her own moral compass—putting her job at risk. Based on real events.",
       images: [
-        "/images/nothing-to-see-here/image1.png"
+        "/images/nothing-to-see-here/main.jpg"
       ],
+      // Keep the ribbon above the big title on the film page
+      heroPosition: "50% 58%",
       awards: [
         {
           award: "Most Promising Fiction Feature Project",
@@ -81,7 +83,7 @@ const staticFilmsData = [
     {
       id: "mambo-maternica",
       title: "MAMBO MATERNICA",
-      type: "Fiction",
+      type: "Fiction feature",
       duration: "92'",
       year: "2026",
       language: "Hungarian, English, German, French",
@@ -98,7 +100,7 @@ const staticFilmsData = [
       posterImage: "/images/mambo-maternica/image6.png",
       
       // Trailer
-      trailer: "https://player.vimeo.com/video/1155026036?badge=0&autopause=0&player_id=0&app_id=58479",
+      trailer: "https://www.youtube-nocookie.com/embed/68y9p5MdeVs?rel=0",
       
       // Core production info
       writtenAndDirectedBy: "Borbála Nagy",
@@ -170,113 +172,30 @@ const staticFilmsData = [
       
       // Festival selections
       festivals: [
-        {
-          body: "Filmpiknik",
-          location: "Hungary",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/filmpiknik.png",
-          imageScale: 0.75
-        },
-        {
-          body: "Eva Filmmakers Fest",
-          location: "Romania",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/eva.png"
-        },
-        {
-          body: "Filmtettfeszt",
-          location: "Romania",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/filmtettfeszt.png"
-        },
-        {
-          body: "KinEst Fest",
-          location: "Italy",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/kinefest.png"
-        },
-        {
-          body: "Filmkunsttage Sachsen-Anhalt",
-          location: "Germany",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/filmkunsttage.png"
-        },
-        {
-          body: "Alternative Film Festival",
-          location: "Romania",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/alternative.png"
-        },
-        {
-          body: "45th Hungarian Film Week",
-          location: "Hungary",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/magyar_filmszemle_logo.png"
-        },
-        {
-          body: "International Festival Music & Cinema Marseille",
-          location: "France",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/music_cinema_marseille.png"
-        },
-        {
-          body: "Achtung Berlin Filmfestival",
-          location: "Germany",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/achtung_berlin.png"
-        },
-        {
-          body: "Neisse Film Festival",
-          location: "Germany",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/nff2026_logo.png"
-        },
-        {
-          body: "Transilvania International Film Festival",
-          location: "Romania",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/TIFF.png",
-          imageScale: 0.6
-        },
-        {
-          body: "Lubuskie Film Summer",
-          location: "Poland",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/LLF.png",
-          imageScale: 0.7
-        },
-        {
-          body: "Ciné rencontres de Prades",
-          location: "France",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/CRP.png"
-        },
-        {
-          body: "European Film Festival Palić",
-          location: "Serbia",
-          year: "2026",
-          highlighted: true,
-          image: "/images/invitations/EFFP.png"
-        }
+        "Hungarian Film Week (Hungary) - Closing film",
+        "International Festival Music & Cinema Marseille (France)",
+        "Achtung Berlin - Opening film (Germany)",
+        "Neisse Film Festival (Germany)",
+        "TIFF - Transilvania International Film Festival (Romania)",
+        "Lubuskie Film Summer (Poland)",
+        "Ciné rencontres de Prades (France)",
+        "European Film Festival Palić (Serbia)",
+        "Filmpiknik (Hungary)",
+        "Eva Filmmakers Fest (Romania)",
+        "Filmtettfeszt (Romania)",
+        "Filmkunsttage Sachsen-Anhalt (Germany)",
+        "Alter-Native (Romania)",
+        "Brazil New Visions (Brasil)"
       ]
     },
     {
       id: "land-of-glory",
+      // Image framing: keep still and show more of the faces, less of the legs
+      heroPosition: "50% 20%",
+      heroStill: true,
+      tilePosition: "50% 20%",
       title: "LAND OF GLORY",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "27'",
       year: "2020",
       language: "Hungarian",
@@ -463,8 +382,12 @@ const staticFilmsData = [
     },
     {
       id: "everything-alright",
+      // Film page: picture lifted above the title so the walking man stays visible
+      heroPosition: "50% 100%",
+      heroStill: true,
+      heroLift: 24,
       title: "EVERYTHING ALRIGHT",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "13'",
       year: "2019",
       language: "Hungarian",
@@ -546,7 +469,7 @@ const staticFilmsData = [
     {
       id: "asphalt-flowers",
       title: "ASPHALT FLOWERS",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "18'",
       year: "2018",
       language: "German",
@@ -600,8 +523,11 @@ const staticFilmsData = [
     },
     {
       id: "cross-country-drive",
+      // Film page: keep the faces at the top in view
+      heroPosition: "50% 0%",
+      heroStill: true,
       title: "CROSS-COUNTRY DRIVE",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "20'",
       year: "2016",
       language: "German",
@@ -661,8 +587,11 @@ const staticFilmsData = [
     },
     {
       id: "somewhere-else",
+      // Film page: keep her face in view
+      heroPosition: "50% 15%",
+      heroStill: true,
       title: "SOMEWHERE ELSE",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "15'",
       year: "2015",
       language: "German",
@@ -734,8 +663,15 @@ const staticFilmsData = [
     },
     {
       id: "about-me-and-you",
+      // Wide stills shown in their own shape, not cropped to 16:9
+      imageRatios: {
+        "/images/about-me-and-you/image2.png": "1600 / 714",
+        "/images/about-me-and-you/image3.png": "1600 / 670",
+        "/images/about-me-and-you/image4.png": "1600 / 702",
+        "/images/about-me-and-you/image5.png": "1600 / 702",
+      },
       title: "ABOUT ME AND YOU",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "14'",
       year: "2015",
       language: "German",
@@ -787,7 +723,7 @@ const staticFilmsData = [
     {
       id: "hannah",
       title: "HANNAH",
-      type: "Fiction",
+      type: "Short fiction",
       duration: "7'",
       year: "2013",
       language: "Hungarian, German",
@@ -834,6 +770,94 @@ const staticFilmsData = [
 
 // Export films and vision content
 export const films = staticFilmsData;
+
+// Commercial works: one tile in the works list, one page (/works/commercials).
+// Paste each YouTube link (or just its ID) into `youtube`.
+export type CommercialVideo = { label?: string; youtube: string }
+export type CommercialWork = {
+  year: string
+  title: string
+  kind: string
+  credits: { label: string; value: string }[]
+  videos: CommercialVideo[]
+}
+
+export const commercials: {
+  id: string
+  title: string
+  type: string
+  years: string
+  /** Optional still for the tile; without one the first video's frame is used */
+  image?: string
+  works: CommercialWork[]
+} = {
+  id: "commercials",
+  title: "COMMERCIAL WORKS",
+  type: "Commercials",
+  years: "2017–2025",
+  works: [
+    {
+      year: "2025",
+      title: "BOOKS WORTH THE TRIP",
+      kind: "Ad campaign",
+      credits: [
+        { label: "Producer", value: "Compact TV (Hungary)" },
+        { label: "Client", value: "Margó Festival of Literature and Book Fair & VOLVO (Hungary)" },
+      ],
+      videos: [{ youtube: "https://www.youtube.com/watch?v=NbLkPJEyb1Y" }],
+    },
+    {
+      year: "2020",
+      title: "FESSH CONFERENCE",
+      kind: "Image video",
+      credits: [
+        { label: "Client", value: "FESSH – Federation of European Societies for Surgery of the Hand (Switzerland)" },
+      ],
+      videos: [
+        // Short version: https://www.youtube.com/watch?v=sHTyOaQtMZY is "Video unavailable"
+        // on YouTube (private/deleted?). Put it back in `youtube` once it is public.
+        { label: "Short version", youtube: "" },
+        { label: "Long version", youtube: "https://www.youtube.com/watch?v=zCO1b2RVYSI" },
+      ],
+    },
+    {
+      year: "2017",
+      title: "MIKLÓS BERCSÉNYI SCHOOL",
+      kind: "Image video",
+      credits: [
+        { label: "Client", value: "Miklós Bercsényi Agri-Food Industry School (Hungary)" },
+      ],
+      videos: [{ youtube: "https://www.youtube.com/watch?v=60WZdbZt56M" }],
+    },
+  ],
+};
+
+/** YouTube ID from a full link (watch?v=, youtu.be/, shorts/, embed/) or a bare ID */
+export function youtubeId(link: string): string {
+  const value = link.trim()
+  if (!value) return ""
+  const match = value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)
+  if (match) return match[1]
+  return /^[\w-]{11}$/.test(value) ? value : ""
+}
+
+/** Order of the film pages + the commercials page, for "previous / next" */
+export const workSequence = [
+  ...staticFilmsData.map((film) => ({ id: film.id, title: film.title })),
+  { id: "commercials", title: "COMMERCIAL WORKS" },
+];
+
+/** Tile image for the commercials: a chosen still, or the first video's frame */
+export function commercialsImage(): string {
+  if (commercials.image) return commercials.image
+  for (const work of commercials.works) {
+    for (const video of work.videos) {
+      const id = youtubeId(video.youtube)
+      if (id) return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+    }
+  }
+  return ""
+}
 
 export const vision = {
   title: "Vision",

@@ -13,10 +13,46 @@ type HeaderProps = {
   variant?: 'default' | 'overlay'
 }
 
+const NAV_ITEMS = [
+  { id: 'about', label: 'ABOUT' },
+  { id: 'vision', label: 'VISION' },
+  { id: 'works', label: 'WORKS' },
+  { id: 'press', label: 'PRESS' },
+  { id: 'contact', label: 'CONTACT' },
+] as const
+
 const Header = ({ variant = 'default' }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
   const isOverlay = variant === 'overlay'
+  const [isPastHero, setIsPastHero] = useState(false)
+  const [currentSection, setCurrentSection] = useState<string | null>(null)
+
+  // Homepage: black backing once the video has scrolled away, and underline
+  // the menu item of the section currently on screen
+  useEffect(() => {
+    if (!isOverlay) return
+    const onScroll = () => {
+      setIsPastHero(window.scrollY > window.innerHeight - 120)
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      let current: string | null = null
+      for (const { id } of NAV_ITEMS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id
+      }
+      // only the one-page homepage has sections to mark
+      if (window.location.pathname !== '/') return setCurrentSection(null)
+      setCurrentSection(atBottom ? 'contact' : current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [isOverlay])
 
   // Close the mobile menu with Escape
   useEffect(() => {
@@ -42,7 +78,7 @@ const Header = ({ variant = 'default' }: HeaderProps) => {
   const logoFill = isOverlay ? '#FFFFFF' : '#333333'
 
   return (
-    <header className={`header header--pills${isOverlay ? ' header--overlay' : ''}`}>
+    <header className={`header header--pills${isOverlay ? ' header--overlay' : ''}${isPastHero ? ' is-past-hero' : ''}`}>
       <div className="header-content">
         {/* BORBÁLA NAGY Logo */}
         <Link href="/" className="header-logo" aria-label="Borbála Nagy – home">
@@ -63,21 +99,22 @@ const Header = ({ variant = 'default' }: HeaderProps) => {
       
       {/* Desktop Navigation Links */}
       <nav className="desktop-nav header-nav" aria-label="Main">
-        <Link href="/about" className={`header-nav-link ${isActive('/about') ? 'active' : ''}`}>
-          ABOUT
-        </Link>
-        <Link href="/vision" className={`header-nav-link ${isActive('/vision') ? 'active' : ''}`}>
-          VISION
-        </Link>
-        <Link href="/works" className={`header-nav-link ${isActive('/works') ? 'active' : ''}`}>
-          WORKS
-        </Link>
-        <Link href="/press" className={`header-nav-link ${isActive('/press') ? 'active' : ''}`}>
-          PRESS
-        </Link>
-        <Link href="/contact" className={`header-nav-link ${isActive('/contact') ? 'active' : ''}`}>
-          CONTACT
-        </Link>
+        {NAV_ITEMS.map(({ id, label }) =>
+          isOverlay ? (
+            <a
+              key={id}
+              href={`${pathname === '/' ? '' : '/'}#${id}`}
+              className={`header-nav-link ${currentSection === id ? 'is-current' : ''}`}
+              aria-current={currentSection === id ? 'location' : undefined}
+            >
+              {label}
+            </a>
+          ) : (
+            <Link key={id} href={`/${id}`} className={`header-nav-link ${isActive(`/${id}`) ? 'active' : ''}`}>
+              {label}
+            </Link>
+          )
+        )}
       </nav>
 
         {/* Mobile Hamburger Button */}
@@ -101,41 +138,28 @@ const Header = ({ variant = 'default' }: HeaderProps) => {
         inert={!isMenuOpen}
       >
         <nav className="mobile-menu-nav" aria-label="Main">
-          <Link 
-            href="/about" 
-            onClick={() => setIsMenuOpen(false)}
-            className={`mobile-menu-link ${isActive('/about') ? 'active' : ''}`}
-          >
-            ABOUT
-          </Link>
-          <Link 
-            href="/vision" 
-            onClick={() => setIsMenuOpen(false)}
-            className={`mobile-menu-link ${isActive('/vision') ? 'active' : ''}`}
-          >
-            VISION
-          </Link>
-          <Link 
-            href="/works" 
-            onClick={() => setIsMenuOpen(false)}
-            className={`mobile-menu-link ${isActive('/works') ? 'active' : ''}`}
-          >
-            WORKS
-          </Link>
-          <Link 
-            href="/press" 
-            onClick={() => setIsMenuOpen(false)}
-            className={`mobile-menu-link ${isActive('/press') ? 'active' : ''}`}
-          >
-            PRESS
-          </Link>
-          <Link 
-            href="/contact" 
-            onClick={() => setIsMenuOpen(false)}
-            className={`mobile-menu-link ${isActive('/contact') ? 'active' : ''}`}
-          >
-            CONTACT
-          </Link>
+          {NAV_ITEMS.map(({ id, label }) =>
+            isOverlay ? (
+              <a
+                key={id}
+                href={`${pathname === '/' ? '' : '/'}#${id}`}
+                onClick={() => setIsMenuOpen(false)}
+                className={`mobile-menu-link ${currentSection === id ? 'is-current' : ''}`}
+                aria-current={currentSection === id ? 'location' : undefined}
+              >
+                {label}
+              </a>
+            ) : (
+              <Link
+                key={id}
+                href={`/${id}`}
+                onClick={() => setIsMenuOpen(false)}
+                className={`mobile-menu-link ${isActive(`/${id}`) ? 'active' : ''}`}
+              >
+                {label}
+              </Link>
+            )
+          )}
         </nav>
       </div>
     </header>

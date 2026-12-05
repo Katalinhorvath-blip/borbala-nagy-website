@@ -1,26 +1,10 @@
-'use client'
-
-import { useState } from 'react'
-import Header from '../components/Header'
+import Link from 'next/link'
 import Image from 'next/image'
-import { films } from '../content'
-import FilmModal from '../components/FilmModal'
+import Header from '../components/Header'
+import { films, commercials } from '../content'
+import CommercialsTileMedia from '../components/CommercialsTileMedia'
 
 export default function Works() {
-  const [selectedFilm, setSelectedFilm] = useState<string | null>(null)
-
-  const openModal = (filmId: string) => {
-    setSelectedFilm(filmId)
-  }
-
-  const closeModal = () => {
-    setSelectedFilm(null)
-  }
-
-  const selectedFilmData = selectedFilm 
-    ? films.find(film => film.id === selectedFilm)
-    : null
-
   return (
     <div className="works-container">
       <Header />
@@ -32,16 +16,16 @@ export default function Works() {
           {/* Single responsive grid for all films */}
           <div className="works-grid">
             {films.map((film) => (
-              <div 
-                key={film.id} 
+              <Link
+                key={film.id}
+                href={`/works/${film.id}`}
                 className="film-card"
-                onClick={() => openModal(film.id)}
               >
                 <Image
                   src={film.images[0]}
                   alt={film.title}
                   fill
-                  style={{ objectFit: 'cover' }}
+                  style={{ objectFit: 'cover', objectPosition: film.tilePosition || '50% 50%' }}
                 />
                 <div className={`film-info-overlay ${film.type === 'Feature' ? 'compact' : ''}`}>
                   <div className="film-category">{film.type.toUpperCase()}</div>
@@ -54,8 +38,16 @@ export default function Works() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
+            <Link href="/works/commercials" className="film-card">
+              <CommercialsTileMedia sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="film-info-overlay">
+                <div>
+                  <h3 className="film-title">{commercials.title}</h3>
+                </div>
+              </div>
+            </Link>
           </div>
         </div>
       </div>
@@ -64,26 +56,6 @@ export default function Works() {
       <div className="copyright-footer">
         © 2026 Borbála Nagy. All rights reserved.
       </div>
-
-      {/* Film Modal */}
-      {selectedFilmData && (
-        <FilmModal
-          film={selectedFilmData}
-          onClose={closeModal}
-          onNavigate={(direction) => {
-            const currentIndex = films.findIndex(f => f.id === selectedFilm)
-            let nextIndex
-            
-            if (direction === 'next') {
-              nextIndex = currentIndex === films.length - 1 ? 0 : currentIndex + 1
-            } else {
-              nextIndex = currentIndex === 0 ? films.length - 1 : currentIndex - 1
-            }
-            
-            setSelectedFilm(films[nextIndex].id)
-          }}
-        />
-      )}
     </div>
   )
 }
