@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     default: "Borbála Nagy - Film Director, Scriptwriter",
     template: "%s | Borbála Nagy"
   },
-  description: "Borbála Nagy is an acclaimed filmmaker and director creating powerful stories through the female gaze. Winner of German Short Film Award, Hungarian Film Critics Prize, and Cannes Producers Network Award.",
+  description: "Borbála Nagy is an acclaimed filmmaker and director creating powerful stories through the female gaze. Winner of German Short Film Award and Hungarian Film Critics Prize.",
   keywords: [
     "filmmaker", "director", "female gaze", "Hungarian cinema", "German cinema", 
     "short films", "feature films", "awards", "Cannes", "Berlinale", "DFFB Berlin",
@@ -49,7 +49,6 @@ export const metadata: Metadata = {
     title: 'Borbála Nagy - Film Director, Scriptwriter',
     description: 'Acclaimed filmmaker creating powerful stories through the female gaze. Winner of multiple international awards.',
     images: ['/images/about/ABOUT IMAGE.jpg'],
-    creator: '@bori_nagy', // Update with actual Twitter handle
   },
 };
 
