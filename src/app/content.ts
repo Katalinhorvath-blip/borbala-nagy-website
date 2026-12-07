@@ -87,6 +87,7 @@ const staticFilmsData = [
       duration: "92'",
       year: "2026",
       language: "Hungarian, English, German, French",
+      seoDescription: "Borbála Nagy’s debut feature follows three women in Berlin, Budapest and Paris as they make life-changing decisions about motherhood.",
       synopsis: "Somewhere in Europe, three women are having a difficult day. While navigating life-changing decisions beyond the so-called norm, they are confronted with the issues of late motherhood. On their path toward self-determination, one question echoes: How free are they, really, to live the lives they desire?",
       images: [
         "/images/mambo-maternica/image1.png", 
@@ -200,6 +201,7 @@ const staticFilmsData = [
       year: "2020",
       language: "Hungarian",
       originalTitle: "Pannónia dicsérete",
+      seoDescription: "Borbála Nagy’s award-winning short follows a Hungarian school preparing for a visit from the prime minister, as one student plans a small act of rebellion.",
       synopsis: "A typical literature class in a typical Hungarian school—except today, the entire school is preparing for a visit from the Prime Minister. The school secretary struggles to keep order, especially when the ceremonial cake won't fit in the fridge. Meanwhile Márti, a seemingly unremarkable schoolgirl, hesitantly prepares a small act of rebellion.",
       images: [
         "/images/land-of-glory/image1.png",

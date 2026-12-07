@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import { films, workSequence } from '../../content'
 import FilmPage from '../../components/FilmPage'
 import type { FilmData } from '../../components/FilmExtras'
+import { filmJsonLd, filmMetadata } from '../../filmSeo'
+import { jsonLdString } from '../../site'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -14,12 +16,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params
   const film = films.find((f) => f.id === id)
   if (!film) return {}
-  const title = film.title.charAt(0) + film.title.slice(1).toLowerCase()
-  return {
-    title: `${title} – Borbála Nagy`,
-    description: film.synopsis?.slice(0, 160),
-    openGraph: { images: film.images?.[0] ? [film.images[0]] : [] },
-  }
+  return filmMetadata(film as FilmData)
 }
 
 export default async function FilmRoute({ params }: Params) {
@@ -32,11 +29,18 @@ export default async function FilmRoute({ params }: Params) {
   const prev = workSequence[(position - 1 + workSequence.length) % workSequence.length]
   const next = workSequence[(position + 1) % workSequence.length]
 
+  const film = films[index] as FilmData
+
   return (
-    <FilmPage
-      film={films[index] as FilmData}
-      prev={{ id: prev.id, title: prev.title }}
-      next={{ id: next.id, title: next.title }}
-    />
+    <>
+      <FilmPage
+        film={film}
+        prev={{ id: prev.id, title: prev.title }}
+        next={{ id: next.id, title: next.title }}
+      />
+      {filmJsonLd(film).map((data, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
+      ))}
+    </>
   )
 }

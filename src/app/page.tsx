@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import Header from './components/Header'
 import HomeVideo from './components/HomeVideo'
 import HomeSections from './components/HomeSections'
 import { homeVideo } from './homeVideo'
+import { defaultOpenGraph } from './site'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { ...defaultOpenGraph, url: '/' },
+}
 
 export default function Home() {
   return (

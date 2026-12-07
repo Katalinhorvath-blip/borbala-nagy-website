@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Press & Media - Borbála Nagy | Behind the Scenes',
     description: 'Press coverage and behind-the-scenes content from acclaimed filmmaker Borbála Nagy\'s productions.',
-    url: 'https://borbalanagy.com/press',
+    url: '/press',
     images: [
       {
         url: '/images/behindthescene/image1.png',

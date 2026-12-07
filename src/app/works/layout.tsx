@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Film Works - Borbála Nagy Portfolio | Award-Winning Films',
     description: 'Explore award-winning films by Borbála Nagy including Mambo Maternica, Asphalt Flowers, and more. Powerful cinema through the female gaze.',
-    url: 'https://borbalanagy.com/works',
+    url: '/works',
     images: [
       {
         url: '/images/mambo-maternica/image1.png',

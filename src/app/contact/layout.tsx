@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact Borbála Nagy - Film Director, Scriptwriter',
     description: 'Get in touch with award-winning filmmaker Borbála Nagy for film projects and collaborations.',
-    url: 'https://borbalanagy.com/contact',
+    url: '/contact',
   },
   twitter: {
     title: 'Contact Borbála Nagy - Filmmaker',

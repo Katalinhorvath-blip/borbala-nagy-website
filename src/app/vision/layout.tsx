@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Vision - Borbála Nagy | Female Gaze in Cinema',
     description: 'Discover the directing vision and philosophy of acclaimed filmmaker Borbála Nagy and her approach to storytelling through the female gaze.',
-    url: 'https://borbalanagy.com/vision',
+    url: '/vision',
     images: [
       {
         url: '/images/vision/image1.png',

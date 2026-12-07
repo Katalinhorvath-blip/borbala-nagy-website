@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Borbála Nagy - Film Director, Scriptwriter',
     description: 'Learn about acclaimed filmmaker Borbála Nagy, her journey from Hungary to Berlin, and her award-winning films exploring stories through the female gaze.',
-    url: 'https://borbalanagy.com/about',
+    url: '/about',
     images: [
       {
         url: '/images/about/ABOUT IMAGE.jpg',

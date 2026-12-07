@@ -55,6 +55,8 @@ export interface FilmData {
   language?: string
   originalTitle?: string
   synopsis: string
+  /** Search/share description (complete sentences); defaults to the synopsis' opening sentences */
+  seoDescription?: string
   images: string[]
   
   // Core production info from your document

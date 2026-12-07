@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import StructuredData from "./components/StructuredData";
+import { SITE_URL, defaultOpenGraph } from "./site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -10,7 +11,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://borbalanagy.com'), // Update with your actual domain
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Borbála Nagy - Film Director, Scriptwriter",
     template: "%s | Borbála Nagy"
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     "Borbála Nagy", "female director", "European cinema", "art house films",
     "film festival", "screenwriter", "independent cinema", "women in film"
   ],
-  authors: [{ name: "Borbála Nagy", url: "https://borbalanagy.com" }],
+  authors: [{ name: "Borbála Nagy", url: SITE_URL }],
   creator: "Borbála Nagy",
   publisher: "Borbála Nagy",
   formatDetection: {
@@ -41,37 +42,14 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://borbalanagy.com',
-    siteName: 'Borbála Nagy - Film Director, Scriptwriter',
-    title: 'Borbála Nagy - Film Director, Scriptwriter',
-    description: 'Acclaimed filmmaker creating powerful stories through the female gaze. Winner of German Short Film Award and Hungarian Film Critics Prize.',
-    images: [
-      {
-        url: '/images/about/ABOUT IMAGE.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Borbála Nagy - Film Director, Scriptwriter',
-        type: 'image/jpeg',
-      },
-    ],
-  },
+  // No url / canonical here: each page sets its own, so none inherits the homepage's
+  openGraph: defaultOpenGraph,
   twitter: {
     card: 'summary_large_image',
     title: 'Borbála Nagy - Film Director, Scriptwriter',
     description: 'Acclaimed filmmaker creating powerful stories through the female gaze. Winner of multiple international awards.',
     images: ['/images/about/ABOUT IMAGE.jpg'],
     creator: '@bori_nagy', // Update with actual Twitter handle
-  },
-  alternates: {
-    canonical: '/',
-  },
-  verification: {
-    google: 'your-google-verification-code', // Add your Google Search Console verification
-    // yandex: 'your-yandex-verification-code',
-    // bing: 'your-bing-verification-code',
   },
 };
 

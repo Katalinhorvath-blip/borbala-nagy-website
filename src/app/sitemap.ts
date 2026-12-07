@@ -1,44 +1,22 @@
 import { MetadataRoute } from 'next'
- 
+import { films } from './content'
+import { filmPath } from './filmSeo'
+import { absoluteUrl, staticPages } from './site'
+
+// Built from the same data as the site: every film in content.ts gets its /works/<id> URL.
+// No lastModified: a build date on every URL would not be an accurate "last changed" date.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://borbalanagy.com' // Update with your actual domain
-  
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/works`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/vision`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/press`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ]
+  const pages: MetadataRoute.Sitemap = staticPages.map((page) => ({
+    url: absoluteUrl(page.path),
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }))
+
+  const filmPages: MetadataRoute.Sitemap = films.map((film) => ({
+    url: absoluteUrl(filmPath(film)),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }))
+
+  return [...pages, ...filmPages]
 }
