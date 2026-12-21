@@ -186,7 +186,8 @@ const staticFilmsData = [
         "Filmtettfeszt (Romania)",
         "Filmkunsttage Sachsen-Anhalt (Germany)",
         "Alter-Native (Romania)",
-        "Brazil New Visions (Brasil)"
+        "Brazil New Visions (Brasil)",
+        "Balkan Panorama (Turkey)"
       ]
     },
     {

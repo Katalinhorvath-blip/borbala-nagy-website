@@ -3046,6 +3046,52 @@ body:has(.film-page) {
   }
 }
 
+/* --- Credential logos directly under the video --- */
+.home-credentials {
+  position: relative;
+  z-index: 2;
+  /* same side margins as the header, so the row spans edge to edge with it */
+  padding: clamp(48px, 6vw, 80px) clamp(20px, 3.5vw, 48px) 0;
+}
+
+.home-credentials-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  opacity: 0.5;
+}
+
+.home-credentials-logos li {
+  display: flex;
+  /* --h is each logo's tuned height; it grows with the screen width */
+  height: calc(var(--h) * clamp(0.7px, 0.085vw, 1.4px));
+}
+
+.home-credentials-logos img {
+  height: 100%;
+  width: auto;
+}
+
+.home-credentials-logos img.is-black {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 768px) {
+  .home-credentials-logos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 36px;
+  }
+}
+
+.home-credentials + .home-section {
+  padding-top: clamp(64px, 8vw, 110px);
+}
+
 /* --- One-page sections on black (About, Vision, Press, Contact) --- */
 .home-section {
   position: relative;

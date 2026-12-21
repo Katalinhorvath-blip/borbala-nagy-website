@@ -26,7 +26,7 @@ export default function AboutText() {
             Mambo Maternica
           </Link>,
         </span>{' '}
-        a Hungarian-German-French co-production. Following a successful international festival run, during which the film received two awards at Italy&apos;s KinEst Fest, it was distributed by Budapest Film.
+        a Hungarian-German-French co-production. Following a successful international festival run, the movie was recognised with awards and subsequently distributed by Budapest Film.
       </span>
       <br/><br/>
       <span className="bio-text-span">

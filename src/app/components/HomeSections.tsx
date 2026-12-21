@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import Image from 'next/image'
 import HomeWorks from './HomeWorks'
 import AboutText from './content/AboutText'
@@ -8,6 +8,18 @@ import VisionText from './content/VisionText'
 import PressContent from './content/PressContent'
 import ContactContent from './content/ContactContent'
 import { useParallax } from './useParallax'
+
+// Credential logos directly under the video. `alt` is what screen readers
+// announce; `h` is the display height (tuned per logo so they look equally
+// heavy); `invert` turns a black logo white.
+const CREDENTIAL_LOGOS = [
+  { src: '/images/credentials/german-film-academy.png', alt: "Member of the German Film Academy", w: 1465, hPx: 476, h: 34 },
+  { src: '/images/producers/dffb-logo.png', alt: "Alumna of DFFB", w: 1024, hPx: 127, h: 18, invert: true },
+  { src: '/images/invitations/cinef_res.png', alt: "Alumna of the Cannes Cinéfondation Residence", w: 435, hPx: 247, h: 46, invert: true },
+  { src: '/images/credentials/berlinale-talents.png', alt: "Alumna of Berlinale Talents", w: 1001, hPx: 663, h: 44 },
+  { src: '/images/credentials/dkfp.svg', alt: "German Short Film Award", w: 247, hPx: 152, h: 52 },
+  { src: '/images/credentials/hungarian-film-critics-award.png', alt: "Hungarian Film Critics' Award", w: 988, hPx: 448, h: 44 },
+]
 
 /**
  * Everything below the homepage video (experiment): About, Vision, Works,
@@ -67,6 +79,22 @@ export default function HomeSections() {
 
   return (
     <div className="home-sections">
+      <div className="home-credentials">
+        <ul className="home-credentials-logos" aria-label="Credentials">
+          {CREDENTIAL_LOGOS.map((logo) => (
+            <li key={logo.src} style={{ '--h': logo.h } as CSSProperties}>
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.w}
+                height={logo.hPx}
+                className={logo.invert ? 'is-black' : undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <section id="about" className="home-section home-about home-split" aria-label="About">
         <figure className="home-portrait">
           <span className="home-portrait-frame">
